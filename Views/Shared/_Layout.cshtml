@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Student Management</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <a asp-controller="Dashboard" asp-action="Index" class="sidebar-brand">Student Management</a>
+            <nav class="nav flex-column gap-1">
+                <a asp-controller="Dashboard" asp-action="Index" class="nav-link">Dashboard</a>
+                <a asp-controller="Students" asp-action="Index" class="nav-link">Students</a>
+                <a asp-controller="Students" asp-action="Create" class="nav-link">Add Student</a>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+            <main class="content">
+                @if (TempData["Success"] is string success)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @success
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @RenderBody()
+            </main>
+            <footer class="footer">
+                Student Management &copy; @DateTime.Now.Year &middot; ASP.NET Core MVC + MySQL
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/jquery.validate.min.js"></script>
+    <script src="~/js/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

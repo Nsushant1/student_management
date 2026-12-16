@@ -1,0 +1,27 @@
+@model StudentListViewModel
+@* Pager for the student list. The search term is included in every link,
+   so paging while a search is active keeps filtering the results. *@
+@if (Model.TotalPages > 1)
+{
+    <nav class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+        <span class="text-muted small">
+            Showing page @Model.Page of @Model.TotalPages &middot; @Model.TotalCount students total
+        </span>
+        <div>
+            <a asp-controller="Students" asp-action="Index"
+               asp-route-search="@Model.Search"
+               asp-route-page="@(Model.Page - 1)"
+               asp-route-pageSize="@Model.PageSize"
+               class="btn btn-outline-primary btn-sm me-1 @(Model.Page <= 1 ? "disabled" : "")">
+                Previous
+            </a>
+            <a asp-controller="Students" asp-action="Index"
+               asp-route-search="@Model.Search"
+               asp-route-page="@(Model.Page + 1)"
+               asp-route-pageSize="@Model.PageSize"
+               class="btn btn-outline-primary btn-sm @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                Next
+            </a>
+        </div>
+    </nav>
+}

@@ -1,0 +1,21 @@
+@model StudentResponseDto
+@{
+    ViewData["Title"] = "Delete Student";
+}
+<div class="card form-card">
+    <div class="card-body">
+        <h1 class="page-title text-danger">Delete Student</h1>
+        <p>
+            Are you sure you want to delete
+            <strong>@Model.FirstName @Model.LastName</strong>
+            <span class="text-muted">(@Model.Email, ID @Model.Id)</span>?
+            This action cannot be undone.
+        </p>
+        @* The real deletion happens here: POST + anti-forgery token.
+           The GET Delete action above only shows this page. *@
+        <form asp-controller="Students" asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger me-2">Yes, Delete</button>
+            <a asp-controller="Students" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

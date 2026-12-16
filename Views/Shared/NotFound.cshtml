@@ -1,0 +1,9 @@
+@model int
+@{
+    ViewData["Title"] = "Student Not Found";
+}
+<div class="card p-5 text-center">
+    <h1 class="page-title">Student not found</h1>
+    <p class="text-muted mb-4">No student exists with ID @Model.</p>
+    <a asp-controller="Students" asp-action="Index" class="btn btn-primary mx-auto">Back to Students</a>
+</div>
